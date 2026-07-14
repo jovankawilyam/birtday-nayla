@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Photobooth — Nayla Handini</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container" id="app">
+    <div id="landing" class="screen">
+      <div class="landing-content">
+        <div class="emoji-big">🎂</div>
+        <h1>Happy Birthday <span>Nayla Handini</span></h1>
+        <p>Ambil 3 foto dan dapatkan photobooth strip spesial!</p>
+        <button id="btnStart" class="btn-primary">🎀 Mulai Photobooth</button>
+        <p class="loading-text" id="loadingText">Memuat...</p>
+        <div>
+          <h3>Build By Jovanka</h3>
+        </div>
+      </div>
+    </div>
+
+    <div id="cameraView" class="screen hidden">
+      <div class="cam-top">
+        <span class="cam-label" id="camLabel">Foto 1 dari 3</span>
+      </div>
+      <div class="cam-wrap">
+        <video id="camVideo" autoplay playsinline muted class="mirror"></video>
+        <div id="countdownOverlay" class="countdown-overlay hidden">
+          <span id="countdownNumber" class="countdown-number">3</span>
+        </div>
+      </div>
+      <button id="btnCapture" class="btn-primary capture-btn">📷 Ambil Foto</button>
+      <button id="btnBackLanding" class="btn-back">← Mulai ulang</button>
+    </div>
+
+    <div id="previewView" class="screen hidden">
+      <div class="preview-top">
+        <span class="cam-label" id="previewLabel">Foto 1 berhasil!</span>
+      </div>
+      <div class="preview-wrap">
+        <img id="previewImg" alt="Preview foto">
+      </div>
+      <div class="preview-actions">
+        <button id="btnPreviewUlang" class="btn-secondary">🔄 Ulang</button>
+        <button id="btnPreviewLanjut" class="btn-primary">➜ Lanjut</button>
+      </div>
+    </div>
+
+    <div id="resultView" class="screen hidden">
+      <div class="result-top">
+        <h2>🎉 Photobooth Selesai!</h2>
+        <button id="btnToggleFrameResult" class="btn-frame-toggle">🎨 Frame 2</button>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="canvas"></canvas>
+      </div>
+      <div class="slot-thumbs" id="slotThumbs"></div>
+      <div class="result-actions">
+        <button id="btnDownloadResult" class="btn-primary">⬇ Download Depan & Belakang</button>
+        <button id="btnResetResult" class="btn-secondary">🔄 Ulang</button>
+      </div>
+      <button id="btnBackToCamera" class="btn-back">← Ambil ulang foto</button>
+    </div>
+
+    <div id="exportOverlay" class="overlay hidden">
+      <div class="export-card">
+        <div class="spinner"></div>
+        <p id="exportMsg">Menyiapkan...</p>
+      </div>
+    </div>
+  </div>
+
+  <video id="video" autoplay playsinline muted style="display:none"></video>
+  <script src="script.js"></script>
+</body>
+</html>
